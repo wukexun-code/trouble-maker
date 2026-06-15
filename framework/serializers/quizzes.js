@@ -15,7 +15,7 @@ module.exports = function (included = [], type, config) {
   }
 
   const options = {
-    attributes: ['title', 'description', 'image', 'duration', 'maxAttempts', 'startDate', 'endDate', 'user', 'questions', 'maxMarks'],
+    attributes: ['title', 'description', 'image', 'duration', 'maxAttempts', 'startDate', 'endDate', 'user', 'questions', 'maxMarks', 'totalQuestions'],
     meta: {
       pagination: function (record) {
         return record.pagination

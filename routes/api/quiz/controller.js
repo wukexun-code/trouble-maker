@@ -165,6 +165,24 @@ class QuizController extends BaseController {
       group: ['quizzes.id']
     })
     quiz.maxMarks = result ? +result.get('total') : 0
+    await this.setTotalQuestions(quiz)
+  }
+
+  async onAfterGetQuery(req, rows) {
+    await Promise.all(rows.map(quiz => this.setTotalQuestions(quiz)))
+  }
+
+  async setTotalQuestions(quiz) {
+    if (Array.isArray(quiz.questions)) {
+      quiz.totalQuestions = quiz.questions.length
+      return
+    }
+
+    quiz.totalQuestions = await DB.quizQuestions.count({
+      where: {
+        quizId: quiz.id
+      }
+    })
   }
 
   async handleGetMaxMarks(req, res) {
